@@ -98,13 +98,13 @@ export const PORTFOLIO_DATA = {
       badge: "Public Service Tech",
       date: "Academic Project",
       githubUrl: "https://github.com/placeholder-avijitdagur/digital-panchayat-portal",
-      liveUrl: "https://digital-panchayat-portal.vercel.app", // Placeholder live demo link (editable)
+      liveUrl: "https://irhpala-panchayat-client.vercel.app/",
       imagePath: "/assets/panchayet-project.png",
     },
     {
       id: "ztag",
-      title: "Ztag",
-      tagline: "Progressive Web Application & Interactive Platform",
+      title: "Ztag / PhotoCollab",
+      tagline: "Collaborative Photo Platform & Progressive Web App",
       description:
         "An innovative web and PWA project engineered for snappy responsiveness, offline capability consideration, and fluid mobile interactions for fast content access.",
       tags: ["Web App", "PWA", "JavaScript", "Responsive UI", "Frontend"],
@@ -112,12 +112,12 @@ export const PORTFOLIO_DATA = {
       badge: "PWA Project",
       date: "Web / PWA Project",
       githubUrl: "https://github.com/placeholder-avijitdagur/ztag",
-      liveUrl: "https://ztag.vercel.app", // Placeholder live demo link (editable)
+      liveUrl: "https://photocollab.vercel.app/",
       imagePath: "/assets/ztag-project.png",
     },
     {
       id: "moneytrack",
-      title: "MoneyTrack",
+      title: "Finance Dashboard",
       tagline: "Personal Expense Tracking & Financial Ledger",
       description:
         "A practical financial tracker featuring user authentication, expense classification, ledger history, and structured database operations for personal budget management.",
@@ -126,8 +126,21 @@ export const PORTFOLIO_DATA = {
       badge: "Database & Auth",
       date: "Full Stack Project",
       githubUrl: "https://github.com/placeholder-avijitdagur/moneytrack",
-      liveUrl: "https://moneytrack-app.vercel.app", // Placeholder live demo link (editable)
+      liveUrl: "https://zorvyn-finance-dashboard-test.vercel.app/",
       imagePath: "/assets/finance-project.png",
+    },
+    {
+      id: "volumex",
+      title: "VolumeX Andriod App",
+      tagline: "Android Volume Control App",
+      description:
+        "An Android application for quick and precise volume control.",
+      tags: ["Android", "App"],
+      category: "Mobile App",
+      date: "Android App",
+      githubUrl: "https://github.com/AvijitDagur12/VolumeX",
+      liveUrl: "https://github.com/AvijitDagur12/VolumeX/releases/latest/download/app-release.apk",
+      imagePath: "/assets/mobile3.png",
     },
   ] as Project[],
 

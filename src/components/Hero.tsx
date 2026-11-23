@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Download, ArrowUpRight, Sparkles, MapPin, Circle } from 'lucide-react';
+import { Mail, Download, ArrowUpRight, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export const Hero: React.FC = () => {
@@ -91,7 +91,7 @@ export const Hero: React.FC = () => {
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-elevated border border-surface-border text-xs font-mono text-text-secondary"
             >
               <Sparkles className="w-3 h-3 text-primary" />
-              <span>Available for full-time & freelance</span>
+              <span>Internship · Full-time · Freelance</span>
             </motion.div>
 
             {/* Main Headline */}
@@ -102,9 +102,9 @@ export const Hero: React.FC = () => {
               className="space-y-2 sm:space-y-3"
             >
               <h1 className="text-2xl sm:text-4xl md:text-5xl xl:text-6xl font-extrabold tracking-tight text-text-primary leading-[1.14]">
-                Engineering Scalable Systems{' '}
+                In the Era of AI,{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-light via-primary to-accent-blue">
-                  With Precision.
+                  I Engineer Systems That Last.
                 </span>
               </h1>
             </motion.div>
@@ -116,25 +116,85 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-sm sm:text-base lg:text-lg text-text-secondary max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal"
             >
-              A software developer specializing in
+              A software developer who builds with
+              <span className="text-text-primary font-semibold"> AI as a force multiplier</span> —
+              shipping
               <span className="text-text-primary font-semibold"> backend architecture</span>,
               <span className="text-text-primary font-semibold"> scalable web applications</span>, and
               <span className="text-text-primary font-semibold"> clean user experiences</span> that perform under real-world load.
             </motion.p>
 
-            {/* Desktop-Only Supporting Context */}
-            <div className="hidden lg:block space-y-4 pt-1">
-              {/* Location + availability meta row */}
-              <div className="flex items-center gap-5 pt-2 text-xs font-mono text-text-muted">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-accent-blue" />
-                  India · Remote-friendly
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Circle className="w-2 h-2 fill-green-500 text-green-500" />
-                  Replying within 24h
-                </span>
-              </div>
+            {/* AI Tool Logos */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+              {/* ChatGPT */}
+              <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center overflow-hidden" title="ChatGPT">
+                <img
+                  src="https://static.vecteezy.com/system/resources/previews/021/059/827/non_2x/chatgpt-logo-chat-gpt-icon-on-white-background-free-vector.jpg"
+                  alt="ChatGPT"
+                  className="w-5 h-5 object-contain"
+                  loading="lazy"
+                />
+              </span>
+
+              {/* DeepSeek */}
+              <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center overflow-hidden" title="DeepSeek">
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMibD-FjlafMB_3IMV_CJwsBbUZcrCCOCjd6e_IyBfhw&s"
+                  alt="DeepSeek"
+                  className="w-5 h-5 object-contain"
+                  loading="lazy"
+                />
+              </span>
+
+              {/* Gemini */}
+              <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center overflow-hidden" title="Gemini">
+                <img
+                  src="https://static.vecteezy.com/system/resources/previews/082/425/422/non_2x/gemini-logo-no-background-google-ai-assistant-brand-icon-free-png.png"
+                  alt="Gemini"
+                  className="w-5 h-5 object-contain"
+                  loading="lazy"
+                />
+              </span>
+
+              {/* Claude */}
+              <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center overflow-hidden" title="Claude">
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm6apSUF124WCVSJrQncNFLL4fZjSKLBFax76Uhy_2rvXkgvs5QGd5yAM&s=10"
+                  alt="Claude"
+                  className="w-5 h-5 object-contain"
+                  loading="lazy"
+                />
+              </span>
+
+              {/* Google Antigravity */}
+              <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center overflow-hidden" title="Google Antigravity">
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIYQgFajcf_66t1DgEEY61ZUa5n-Q3pndrYFlm7qTMCxvbwGr5bu3MOHOl&s=10"
+                  alt="Google Antigravity"
+                  className="w-5 h-5 object-contain"
+                  loading="lazy"
+                />
+              </span>
+
+              {/* Cursor */}
+              <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center overflow-hidden" title="Cursor">
+                <img
+                  src="https://img.icons8.com/nolan/1200/cursor-ai.jpg"
+                  alt="Cursor"
+                  className="w-5 h-5 object-contain"
+                  loading="lazy"
+                />
+              </span>
+
+              {/* Codex */}
+              <span className="w-7 h-7 rounded-full bg-white flex items-center justify-center overflow-hidden" title="Codex">
+                <img
+                  src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/codex-color.png"
+                  alt="Codex"
+                  className="w-5 h-5 object-contain"
+                  loading="lazy"
+                />
+              </span>
             </div>
 
             {/* Action Buttons */}
