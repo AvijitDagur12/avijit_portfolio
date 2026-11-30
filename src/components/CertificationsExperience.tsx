@@ -241,7 +241,7 @@ export const CertificationsExperience: React.FC = () => {
                     <div className="pt-3 border-t border-surface-border flex items-center justify-between text-xs font-mono text-text-muted">
                       <span className="inline-flex items-center gap-1.5 text-emerald-500 font-semibold">
                         <ShieldCheck className="w-3.5 h-3.5" />
-                        Internship Verified
+                        Internship Verified Fully as work..
                       </span>
                       <span className="text-[11px] text-text-muted">
                         Certificate Kept Private
