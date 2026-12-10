@@ -253,7 +253,7 @@ export const Hero: React.FC = () => {
 
                   {/* Top-Right Studio Edition Tag */}
                   <div className="absolute top-3 right-3 z-20 px-2.5 py-1 bg-[#060911]/75 backdrop-blur-md border border-primary/40 font-mono text-[10px] uppercase tracking-[0.2em] text-[#E8CE82]">
-                    Portrait
+                    OPEN TO WORK
                   </div>
                 </div>
 
