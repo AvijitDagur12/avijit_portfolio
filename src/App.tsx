@@ -10,15 +10,22 @@ import { CertificationsExperience } from './components/CertificationsExperience'
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
+const SECTIONS = ['home', 'about', 'projects', 'skills', 'education', 'certifications', 'contact'];
+
 export const AppContent: React.FC = () => {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'projects', 'skills', 'education', 'certifications', 'contact'];
-      const scrollPosition = window.scrollY + 200;
+      const scrollPosition = window.scrollY + 220;
 
-      for (const section of sections) {
+      // If scrolled near the bottom of the page, highlight contact
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
+        setActiveSection('contact');
+        return;
+      }
+
+      for (const section of SECTIONS) {
         const el = document.getElementById(section);
         if (el) {
           const top = el.offsetTop;
@@ -31,14 +38,15 @@ export const AppContent: React.FC = () => {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-text-primary selection:bg-primary/30 selection:text-white relative transition-colors duration-300">
-      {/* Global Background Grid Pattern */}
-      <div className="fixed inset-0 bg-grid-pattern pointer-events-none z-0" />
+    <div className="min-h-screen bg-background text-text-primary relative transition-colors duration-300">
+      {/* Global Architectural Grid Backdrop */}
+      <div className="fixed inset-0 bg-architectural-grid pointer-events-none z-0" />
 
       {/* Navigation Header */}
       <Navbar activeSection={activeSection} />

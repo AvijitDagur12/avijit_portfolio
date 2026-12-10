@@ -1,72 +1,61 @@
 import React from 'react';
-import { ArrowUp, Mail, Heart, MapPin } from 'lucide-react';
+import { ArrowUp, Mail, MapPin, ArrowUpRight, FileText } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
+
+const CURRENT_YEAR = new Date().getFullYear();
+
+const QUICK_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Education', href: '#education' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Contact', href: '#contact' },
+];
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const year = new Date().getFullYear();
-
-  const socials = [
-    {
-      name: 'GitHub',
-      handle: '@AvijitDagur12',
-      href: 'https://github.com/AvijitDagur12',
-      Icon: GithubIcon,
-    },
-    {
-      name: 'LinkedIn',
-      handle: 'in/avijit-dagur',
-      href: 'https://www.linkedin.com/in/avijit-dagur-ab28b2362',
-      Icon: LinkedinIcon,
-    },
-  ];
-
   return (
     <footer className="relative bg-surface border-t border-surface-border overflow-hidden transition-colors">
-      
-      {/* Subtle ambient lighting */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent-blue/5 blur-3xl pointer-events-none" />
+      {/* Top Champagne Gold Hairline Accent */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
-      {/* Top subtle gradient highlight line */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+      {/* Subtle Ambient Glow */}
+      <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[720px] h-[240px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
-
-        {/* TOP: 2-column grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-10 items-start">
-
-          {/* COLUMN 1 — Brand info */}
-          <div className="md:col-span-7 space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-accent-blue flex items-center justify-center text-white font-bold text-base shadow-md shadow-primary/20">
-                AD
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+        {/* Artistic Signature & Editorial Columns */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-surface-border items-end">
+          {/* Left: Signature Display Name */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="inline-flex items-center space-x-3">
+              <div className="w-10 h-10 border border-primary/50 bg-surface-elevated flex items-center justify-center">
+                <span className="font-display text-lg font-bold text-primary">AD</span>
               </div>
-              <div>
-                <div className="text-base font-bold text-text-primary tracking-tight leading-tight">
-                  {PORTFOLIO_DATA.profile.name}
-                </div>
-                <div className="text-xs text-text-muted font-mono">
-                  Software Developer & B.Tech Student
-                </div>
-              </div>
+              <span className="font-mono text-xs uppercase tracking-[0.22em] text-text-muted">
+                Digital Portfolio
+              </span>
             </div>
 
-            <p className="text-sm text-text-secondary leading-relaxed max-w-md">
-              Computer Science and Engineering student dedicated to crafting reliable software, clean backend architectures, and impactful web solutions.
-            </p>
+            <div>
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gold-gradient leading-none">
+                {PORTFOLIO_DATA.profile.name}
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-text-secondary max-w-md leading-relaxed">
+                Computer Science and Engineering undergraduate crafting dependable software, practical web applications, and thoughtful digital experiences.
+              </p>
+            </div>
 
-            {/* Location + Live Status */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-text-muted">
-                <MapPin className="w-3.5 h-3.5 text-accent-blue" />
-                Kolkata, India
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-primary" />
+                {PORTFOLIO_DATA.profile.location}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-500">
+              <span className="inline-flex items-center gap-1.5 text-emerald-500">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -76,71 +65,100 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* COLUMN 2 — Connect & Fast links */}
-          <div className="md:col-span-5 space-y-3 md:text-right">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-text-muted">
-              Connect With Me
+          {/* Middle: Section Navigation */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-text-muted">
+              Navigation
             </h3>
-
-            {/* Social links row */}
-            <div className="flex flex-wrap md:justify-end gap-3 pt-1">
-              {socials.map(({ name, href, Icon }) => (
-                <a
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={name}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-elevated border border-surface-border hover:border-primary/50 text-text-secondary hover:text-text-primary transition-all text-xs font-semibold shadow-sm"
-                >
-                  <Icon className="w-4 h-4 text-primary" />
-                  <span>{name}</span>
-                </a>
+            <ul className="grid grid-cols-2 lg:grid-cols-1 gap-2">
+              {QUICK_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className="font-mono text-xs uppercase tracking-[0.14em] text-text-secondary hover:text-primary transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
               ))}
+            </ul>
+          </div>
+
+          {/* Right: Socials & Direct Contact */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-text-muted">
+              Connect
+            </h3>
+            <div className="flex flex-col space-y-2.5">
+              <a
+                href={PORTFOLIO_DATA.profile.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between px-4 py-2.5 bg-surface-elevated border border-surface-border hover:border-primary text-text-primary transition-colors"
+              >
+                <span className="inline-flex items-center space-x-2.5 font-mono text-xs uppercase tracking-[0.12em]">
+                  <GithubIcon className="w-4 h-4 text-primary" />
+                  <span>GitHub</span>
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-primary transition-colors" />
+              </a>
+
+              <a
+                href={PORTFOLIO_DATA.profile.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between px-4 py-2.5 bg-surface-elevated border border-surface-border hover:border-primary text-text-primary transition-colors"
+              >
+                <span className="inline-flex items-center space-x-2.5 font-mono text-xs uppercase tracking-[0.12em]">
+                  <LinkedinIcon className="w-4 h-4 text-primary" />
+                  <span>LinkedIn</span>
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-primary transition-colors" />
+              </a>
 
               <a
                 href={`mailto:${PORTFOLIO_DATA.profile.links.email}`}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-elevated border border-surface-border hover:border-accent-blue/50 text-text-secondary hover:text-text-primary transition-all text-xs font-semibold shadow-sm"
+                className="group flex items-center justify-between px-4 py-2.5 bg-surface-elevated border border-surface-border hover:border-primary text-text-primary transition-colors"
               >
-                <Mail className="w-4 h-4 text-accent-blue" />
-                <span>Email</span>
+                <span className="inline-flex items-center space-x-2.5 font-mono text-xs uppercase tracking-[0.12em]">
+                  <Mail className="w-4 h-4 text-primary" />
+                  <span>Email Me</span>
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-primary transition-colors" />
+              </a>
+
+              <a
+                href={PORTFOLIO_DATA.profile.links.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between px-4 py-2.5 bg-surface-elevated border border-surface-border hover:border-primary text-text-primary transition-colors"
+              >
+                <span className="inline-flex items-center space-x-2.5 font-mono text-xs uppercase tracking-[0.12em]">
+                  <FileText className="w-4 h-4 text-primary" />
+                  <span>Resume PDF</span>
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-primary transition-colors" />
               </a>
             </div>
           </div>
-
         </div>
 
-        {/* DIVIDER */}
-        <div className="h-px w-full bg-surface-border mb-6" />
+        {/* Bottom Copyright & Back to Top */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="font-mono text-xs text-text-muted text-center sm:text-left">
+            © {CURRENT_YEAR} {PORTFOLIO_DATA.profile.name}. All rights reserved.
+          </p>
 
-        {/* BOTTOM BAR */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-
-          {/* Copyright */}
-          <div className="text-xs text-text-muted text-center sm:text-left">
-            © {year} {PORTFOLIO_DATA.profile.name}. All rights reserved.
-          </div>
-
-          {/* Built with */}
-          <div className="flex items-center gap-1.5 text-xs text-text-muted">
-            <span>Crafted with</span>
-            <Heart className="w-3.5 h-3.5 text-primary fill-primary" />
-            <span>using React, TypeScript & Tailwind CSS</span>
-          </div>
-
-          {/* Back to top */}
           <button
             onClick={scrollToTop}
             type="button"
             aria-label="Back to top"
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-elevated border border-surface-border hover:border-primary/50 text-text-secondary hover:text-text-primary transition-all text-xs font-medium focus:outline-none focus:ring-1 focus:ring-primary"
+            className="inline-flex items-center space-x-2 px-4 py-2 bg-surface-elevated border border-surface-border hover:border-primary font-mono text-xs uppercase tracking-[0.14em] text-text-secondary hover:text-primary transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
           >
-            <span>Back to top</span>
+            <span>Back to Top</span>
             <ArrowUp className="w-3.5 h-3.5 text-primary" />
           </button>
-
         </div>
-
       </div>
     </footer>
   );
